@@ -30,42 +30,55 @@ Você pode treinar um modelo no notebook/PC e depois rodar a inferência no Rasp
 ---
 
 # 📁 Estrutura do Repositório
-
+```
 libras-realtime/
-├─ capture/
-│ ├─ extract_landmarks_from_video.py
-│ └─ live_capture_label.py
-├─ train/
-│ └─ train_from_landmarks.py
-├─ server/
-│ └─ infer_pi.py
-├─ web/
-│ ├─ index.html
-│ └─ client.js (opcional)
-├─ models/
-│ ├─ classifier.h5
-│ ├─ classifier.tflite
-│ └─ label_encoder.pkl
-└─ requirements.txt
+├── capture/                     # Scripts para coleta e extração de dados
+│   ├── extract_landmarks_from_video.py   # Extrai landmarks de arquivos de vídeo
+│   └── live_capture_label.py             # Captura landmarks ao vivo pela webcam
+│
+├── train/                       # Treinamento do modelo
+│   └── train_from_landmarks.py           # Treina rede neural com landmarks
+│
+├── server/                      # Inferência em tempo real + WebSocket
+│   └── infer_pi.py                         # Roda no Raspberry Pi (TFLite)
+│   └── websocket_server.py                         # Roda no Raspberry Pi (TFLite)
+│
+├── web/                         # Cliente web que recebe os sinais via WebSocket
+│   ├── index.html                          # Interface do usuário
+│
+├── models/                      # Modelos de IA
+│   ├── classifier.h5                         # Modelo treinado (PC)
+│   ├── classifier.tflite                     # Modelo otimizado para o Pi
+│   └── label_encoder.pkl                     # Codificador das classes
+│
+├── data/                        # Dados usados no treino
+│   ├── raw_videos/                           # Vídeos originais (IGNORADO NO GIT)
+│   └── landmarks/                            # Landmarks extraídos .npz (IGNORADO NO GIT)
+│
+├── requirements.txt             # Dependências Python
+├── README.md                    # Documentação do projeto
+└── .gitignore                   # Ignora arquivos pesados (opcional)
+```
 
 # Criar a pasta venv (recomendo fazer pelo cmd)
-
+```
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
+```
 # Instalar dependências
-
+```
 pip install -r requirements.txt
-
+```
 # Rodar o extract_landmarks_from_video.py para cada vídeo
-
+```
 Ex: python capture/extract_landmarks_from_video.py data/raw_videos/oi.mp4 oi
-
+```
 # Rodar o treino
-
+```
 python train/train_from_landmarks.py
-
+```
 # Rodar o server e acessa o index.html
-
+```
 python server/infer_pi.py
+```
