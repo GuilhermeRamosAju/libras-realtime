@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Libras Realtime</title>
+    <style>
+        body {
+            font-family: Arial;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #label {
+            font-size: 48px;
+            margin: 20px;
+        }
+
+        #score {
+            font-size: 18px;
+            color: #666;
+        }
+
+        #history {
+            margin-top: 20px;
+            max-width: 600px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Libras — Tradução em tempo real</h1>
+    <div id="status">Conectando...</div>
+    <div id="label">—</div>
+    <div id="score"></div>
+    <div id="history"></div>
+
+    <script>
+        const status = document.getElementById("status");
+        const labelEl = document.getElementById("label");
+        const scoreEl = document.getElementById("score");
+        const history = document.getElementById("history");
+        const ws = new WebSocket("ws://{{HOST}}:8765".replace("{{HOST}}", location.hostname));
+        ws.onopen = () => { status.innerText = "Conectado ao servidor"; };
+        ws.onmessage = (ev) => {
+            try {
+                const data = JSON.parse(ev.data);
+                labelEl.innerText = data.label;
+                scoreEl.innerText = "Confiança: " + (data.score * 100).toFixed(1) + "%";
+                const li = document.createElement("div");
+                li.innerText = `${new Date().toLocaleTimeString()} — ${data.label} (${(data.score * 100).toFixed(1)}%)`;
+                history.prepend(li);
+            } catch (e) { console.error(e); }
+        };
+        ws.onclose = () => { status.innerText = "Desconectado"; };
+        ws.onerror = (e) => { status.innerText = "Erro de conexão"; console.error(e); };
+    </script>
+</body>
+
+</html>

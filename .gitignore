@@ -1,0 +1,35 @@
+# Virtual env
+venv/
+.venv/
+
+# Dados pesados
+data/raw_videos/
+data/landmarks/
+
+# Modelos grandes
+models/*.h5
+models/*.tflite
+models/*.pth
+models/*.pb
+models/*.ckpt*
+
+# Arquivos temporários
+*.mp4
+*.avi
+*.mov
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Temp
+tmp/
+temp/

@@ -1,0 +1,10 @@
+opencv-python
+mediapipe
+numpy
+pandas
+tensorflow==2.12.0
+websockets
+flask
+python-dotenv
+scikit-learn
+tflite-runtime
